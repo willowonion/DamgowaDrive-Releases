@@ -53,10 +53,10 @@ gh attestation verify .\DamgowaDrive-Mount-1.0.0-win-arm64-github.zip --repo wil
 gh attestation verify .\DamgowaDrive-Cloud-1.0.0-beta.5-win-arm64.zip --repo willowonion/DamgowaDrive-Releases
 ```
 
-| 제품 | 빌드 기록 | 파일 해시 | 구성요소와 라이선스 |
+| 제품 | 빌드 증명 | 파일 해시 | 구성요소와 라이선스 |
 | --- | --- | --- | --- |
-| Mount | [Windows x64 · ARM64](https://github.com/willowonion/DamgowaDrive-Releases/actions/runs/49100354991) | [SHA-256](https://github.com/willowonion/DamgowaDrive-Releases/releases/download/mount-v1.0.0/SHA256SUMS-github.txt) | [외부 구성요소](https://github.com/willowonion/DamgowaDrive-Releases/blob/main/THIRD-PARTY-NOTICES.txt) |
-| Cloud | [Windows ARM64](https://github.com/willowonion/DamgowaDrive-Releases/actions/runs/49101896278) | [SHA-256](https://github.com/willowonion/DamgowaDrive-Releases/releases/download/cloud-v1.0.0-beta.5/SHA256SUMS-github.txt) | [외부 구성요소](https://github.com/willowonion/DamgowaDrive-Releases/blob/cloud-v1.0.0-beta.5/src/CloudNotices.txt) |
+| Mount | [Windows x64 · ARM64](https://github.com/willowonion/DamgowaDrive-Releases/releases/download/mount-v1.0.0/DamgowaDrive-provenance.jsonl) | [SHA-256](https://github.com/willowonion/DamgowaDrive-Releases/releases/download/mount-v1.0.0/SHA256SUMS-github.txt) | [외부 구성요소](https://github.com/willowonion/DamgowaDrive-Releases/blob/main/THIRD-PARTY-NOTICES.txt) |
+| Cloud | [Windows ARM64](https://github.com/willowonion/DamgowaDrive-Releases/releases/download/cloud-v1.0.0-beta.5/DamgowaDrive-provenance.jsonl) | [SHA-256](https://github.com/willowonion/DamgowaDrive-Releases/releases/download/cloud-v1.0.0-beta.5/SHA256SUMS-github.txt) | [외부 구성요소](https://github.com/willowonion/DamgowaDrive-Releases/blob/cloud-v1.0.0-beta.5/src/CloudNotices.txt) |
 
 [MIT 라이선스](LICENSE) · [Mount 개인정보처리방침](https://github.com/willowonion/DamgowaDrive-Releases/blob/main/PRIVACY.txt) · [Cloud 개인정보처리방침](https://github.com/willowonion/DamgowaDrive-Releases/blob/cloud-v1.0.0-beta.5/src/CloudPrivacy.txt) · [rclone 소스](https://github.com/willowonion/DamgowaDrive-Releases/releases/download/v1.0.0/rclone-1.76.1-source.zip)
 
