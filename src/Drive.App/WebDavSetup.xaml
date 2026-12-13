@@ -1,0 +1,28 @@
+<UserControl x:Class="Drive.App.WebDavSetup" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:l="clr-namespace:Drive.App.Services"
+ FontFamily="{StaticResource AppFont}" Foreground="{DynamicResource Ink}" FontSize="14"
+ HorizontalContentAlignment="Stretch" UseLayoutRounding="True">
+ <StackPanel>
+  <Button x:Name="Restore" Content="{l:T SetupTitle}" Style="{StaticResource SmallAction}" Visibility="Collapsed"
+   HorizontalAlignment="Left" Foreground="{DynamicResource Teal}" Click="Expand"/>
+  <Border x:Name="Notice" Background="{DynamicResource Soft}" CornerRadius="12" Padding="16,13" Margin="0,8,0,4">
+   <StackPanel>
+    <StackPanel Orientation="Horizontal">
+     <Image Source="{StaticResource DriveLogo}" Width="25" Height="25" Margin="0,0,9,0" RenderOptions.BitmapScalingMode="HighQuality"/>
+     <TextBlock Text="{l:T SetupTitle}" FontSize="16" FontWeight="SemiBold" VerticalAlignment="Center"/>
+    </StackPanel>
+    <TextBlock x:Name="Explanation" Text="{l:T SetupBody}" TextWrapping="Wrap" Margin="0,9,0,0" LineHeight="21"/>
+    <TextBlock x:Name="Status" Visibility="Collapsed" TextWrapping="Wrap" Margin="0,9,0,0" LineHeight="20"
+     Foreground="{DynamicResource Teal}" FontWeight="SemiBold" AutomationProperties.LiveSetting="Polite"/>
+    <WrapPanel x:Name="Actions" Margin="0,6,0,0">
+     <Button x:Name="OpenPage" Style="{StaticResource Primary}" Content="{l:T SetupPage}" Click="OpenClicked"
+       ToolTip="https://winfsp.dev/rel/" FontSize="13" Padding="12,7" Margin="0,6,8,0" MinHeight="36"/>
+     <Button x:Name="Check" Style="{StaticResource Action}" Content="{l:T SetupCheck}" Click="CheckClicked"
+       FontSize="13" Padding="12,7" Margin="0,6,4,0" MinHeight="36"/>
+     <Button x:Name="Later" Style="{StaticResource SmallAction}" Content="{l:T SetupLater}" Click="LaterClicked"
+       FontSize="13" Margin="0,6,0,0"/>
+    </WrapPanel>
+   </StackPanel>
+  </Border>
+ </StackPanel>
+</UserControl>

@@ -1,0 +1,12 @@
+<Project>
+  <PropertyGroup>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Version>1.0.0</Version>
+    <Company>WillowOnion</Company>
+    <Authors>WillowOnion</Authors>
+    <Product>Damgowa Drive</Product>
+    <Copyright>© WillowOnion</Copyright>
+    <Deterministic>true</Deterministic>
+  </PropertyGroup>
+</Project>

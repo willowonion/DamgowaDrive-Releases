@@ -1,0 +1,155 @@
+<Window x:Class="Drive.App.QuickWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:l="clr-namespace:Drive.App.Services"
+ Title="{l:T Quick}" WindowStyle="None" WindowStartupLocation="Manual" ResizeMode="NoResize"
+ AllowsTransparency="True" Background="Transparent" Foreground="{DynamicResource FlyoutInk}" ShowInTaskbar="False"
+ FontFamily="{StaticResource AppFont}" Topmost="True" Width="336" Height="136" FontSize="14"
+ UseLayoutRounding="True" SnapsToDevicePixels="True" PreviewKeyDown="QuickKey" Deactivated="LeavePopup">
+ <Window.Resources>
+  <Style x:Key="Tap" TargetType="Button">
+   <Setter Property="Padding" Value="7,4"/><Setter Property="MinHeight" Value="30"/>
+   <Setter Property="Foreground" Value="{DynamicResource FlyoutInk}"/>
+   <Setter Property="Background" Value="Transparent"/>
+   <Setter Property="FontSize" Value="13"/><Setter Property="FontWeight" Value="SemiBold"/>
+   <Setter Property="HorizontalContentAlignment" Value="Center"/>
+   <Setter Property="Cursor" Value="Hand"/>
+   <Setter Property="Template">
+    <Setter.Value>
+     <ControlTemplate TargetType="Button">
+      <Border Name="Hit" CornerRadius="10" Padding="{TemplateBinding Padding}" Background="{TemplateBinding Background}"
+       BorderThickness="1" BorderBrush="Transparent">
+       <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="Center"/>
+      </Border>
+      <ControlTemplate.Triggers>
+       <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Hit" Property="BorderBrush" Value="{DynamicResource Outline}"/></Trigger>
+       <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Hit" Property="BorderBrush" Value="{DynamicResource Teal}"/></Trigger>
+       <Trigger Property="IsPressed" Value="True"><Setter TargetName="Hit" Property="Opacity" Value=".68"/></Trigger>
+       <Trigger Property="IsEnabled" Value="False"><Setter Property="Cursor" Value="Arrow"/></Trigger>
+      </ControlTemplate.Triggers>
+     </ControlTemplate>
+    </Setter.Value>
+   </Setter>
+  </Style>
+  <Style x:Key="Batch" TargetType="Button" BasedOn="{StaticResource Tap}">
+   <Setter Property="Background" Value="{DynamicResource Accent}"/><Setter Property="Foreground" Value="White"/>
+   <Setter Property="Padding" Value="11,4"/><Setter Property="FontSize" Value="12.5"/>
+   <Style.Triggers>
+    <Trigger Property="IsEnabled" Value="False">
+     <Setter Property="Foreground" Value="{DynamicResource Muted}"/><Setter Property="Background" Value="Transparent"/>
+    </Trigger>
+    <Trigger Property="IsMouseOver" Value="True"><Setter Property="Background" Value="{DynamicResource Hover}"/></Trigger>
+   </Style.Triggers>
+  </Style>
+  <Style x:Key="Pick" TargetType="CheckBox">
+   <Setter Property="Cursor" Value="Hand"/><Setter Property="Width" Value="27"/><Setter Property="Height" Value="40"/>
+   <Setter Property="Template">
+    <Setter.Value>
+     <ControlTemplate TargetType="CheckBox">
+      <Grid Background="Transparent">
+       <Border Name="Box" BorderBrush="{DynamicResource Muted}" CornerRadius="5" BorderThickness="1" Width="16" Height="16"
+        HorizontalAlignment="Center" VerticalAlignment="Center">
+        <Path Name="Mark" Data="M 0,4 L 3.5,7.5 L 10,0" HorizontalAlignment="Center" VerticalAlignment="Center"
+         Stroke="White" StrokeThickness="1.65" StrokeLineJoin="Round" Visibility="Collapsed"/>
+       </Border>
+      </Grid>
+      <ControlTemplate.Triggers>
+       <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Box" Property="BorderBrush" Value="{DynamicResource Teal}"/></Trigger>
+       <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Box" Property="BorderThickness" Value="2"/></Trigger>
+       <Trigger Property="IsChecked" Value="True">
+        <Setter TargetName="Box" Property="Background" Value="{DynamicResource Accent}"/>
+        <Setter TargetName="Box" Property="BorderBrush" Value="{DynamicResource Accent}"/>
+        <Setter TargetName="Mark" Property="Visibility" Value="Visible"/>
+       </Trigger>
+      </ControlTemplate.Triggers>
+     </ControlTemplate>
+    </Setter.Value>
+   </Setter>
+  </Style>
+ </Window.Resources>
+ <Border Margin="9" CornerRadius="21" Background="{DynamicResource Flyout}" BorderBrush="{DynamicResource FlyoutLine}" BorderThickness="1">
+  <Border.Effect><DropShadowEffect Color="#161C2A" Opacity=".14" BlurRadius="12" ShadowDepth="1"/></Border.Effect>
+  <Grid Margin="10,10,10,8">
+   <Grid Name="Home">
+    <Grid.RowDefinitions><RowDefinition Height="42"/><RowDefinition/></Grid.RowDefinitions>
+    <DockPanel Margin="1,0,5,6">
+     <Button DockPanel.Dock="Right" Style="{StaticResource Batch}" Content="{Binding QuickAction}" Click="ConnectBatch"
+      IsEnabled="{Binding CanQuickToggle}" Visibility="{Binding HasDrives,Converter={StaticResource Visible}}" VerticalAlignment="Center"/>
+     <Button Style="{StaticResource Tap}" HorizontalAlignment="Left" Click="RevealMain" ToolTip="{l:T Show}"
+      AutomationProperties.Name="{l:T Show}" Padding="7,3">
+      <StackPanel Orientation="Horizontal">
+       <Image Source="{StaticResource DriveLogo}" RenderOptions.BitmapScalingMode="HighQuality" Width="22" Height="22" Margin="0,0,7,0"/>
+       <TextBlock Text="{l:T Title}" FontSize="16" FontWeight="SemiBold" VerticalAlignment="Center"/>
+       <Path Data="M 0,0 L 5,5 L 0,10" Stroke="{DynamicResource FlyoutInk}" StrokeThickness="1.45" StrokeLineJoin="Round"
+        StrokeStartLineCap="Round" StrokeEndLineCap="Round" VerticalAlignment="Center" Margin="10,0,1,0"/>
+      </StackPanel>
+     </Button>
+    </DockPanel>
+    <TextBlock Grid.Row="1" Text="{l:T TrayEmpty}" Visibility="{Binding Empty}" Foreground="{DynamicResource Muted}"
+     HorizontalAlignment="Center" VerticalAlignment="Center" TextAlignment="Center" TextWrapping="Wrap" Margin="0,0,0,8"/>
+    <ScrollViewer Grid.Row="1" Name="Scroller" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"
+     Visibility="{Binding HasDrives,Converter={StaticResource Visible}}" PanningMode="VerticalOnly" CanContentScroll="False">
+     <ItemsControl ItemsSource="{Binding Displayed}" IsEnabled="{Binding Ready}" KeyboardNavigation.DirectionalNavigation="Contained">
+      <ItemsControl.ItemTemplate>
+       <DataTemplate>
+        <Border CornerRadius="12" Padding="4,0,6,0">
+         <Border.Style>
+          <Style TargetType="Border">
+           <Setter Property="Background" Value="Transparent"/>
+           <Style.Triggers>
+            <Trigger Property="IsMouseOver" Value="True"><Setter Property="Background" Value="{DynamicResource FlyoutHover}"/></Trigger>
+            <DataTrigger Binding="{Binding QuickPick}" Value="True"><Setter Property="Background" Value="{DynamicResource Selected}"/></DataTrigger>
+           </Style.Triggers>
+          </Style>
+         </Border.Style>
+         <StackPanel>
+          <Grid Height="50">
+           <Grid.ColumnDefinitions><ColumnDefinition Width="27"/><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+           <Ellipse Fill="{Binding Dot}" Width="9" Height="9" ToolTip="{Binding State}">
+            <Ellipse.Style>
+             <Style TargetType="Ellipse">
+              <Style.Triggers>
+               <DataTrigger Binding="{Binding CanPick}" Value="True"><Setter Property="Visibility" Value="Collapsed"/></DataTrigger>
+              </Style.Triggers>
+             </Style>
+            </Ellipse.Style>
+           </Ellipse>
+           <CheckBox IsChecked="{Binding QuickPick,Mode=TwoWay,UpdateSourceTrigger=PropertyChanged}"
+            Visibility="{Binding CanPick,Converter={StaticResource Visible}}" ToolTip="{l:T PickHint}" Style="{StaticResource Pick}"
+            AutomationProperties.Name="{Binding DisplayLabel}" Background="Transparent"/>
+           <Button Grid.Column="1" Click="OpenOne" Style="{StaticResource Tap}" HorizontalContentAlignment="Stretch" Padding="3,1"
+            ToolTip="{Binding QuickHint}" AutomationProperties.Name="{Binding DisplayLabel}" VerticalAlignment="Center" Height="44">
+            <StackPanel>
+             <DockPanel>
+              <TextBlock Text="{Binding Model.Point}" Foreground="{DynamicResource Teal}" FontSize="14" FontWeight="SemiBold" Margin="0,0,7,0"/>
+              <TextBlock Text="{Binding ListName}" FontSize="14" TextTrimming="CharacterEllipsis"/>
+             </DockPanel>
+             <TextBlock Text="{Binding QuickStatus}" FontSize="11.5" FontWeight="Normal" Margin="0,2,0,0"
+              TextTrimming="CharacterEllipsis" Foreground="{DynamicResource Muted}"/>
+            </StackPanel>
+           </Button>
+           <Button Grid.Column="2" Click="ChangeOne" Style="{StaticResource Tap}" Content="{Binding TrayToggle}"
+            IsEnabled="{Binding CanToggle}" VerticalAlignment="Center" Margin="4,0,0,0" MinWidth="52" Padding="9,3"
+            FontSize="12.5" Foreground="{DynamicResource Teal}" Background="{DynamicResource Panel}" ToolTip="{Binding ToggleText}"/>
+          </Grid>
+          <Button Height="30" Margin="3,0,0,2" Click="ReturnHome" Style="{StaticResource Tap}" Foreground="{DynamicResource Teal}"
+           Background="{DynamicResource Tint}" Content="{Binding ApprovalText}" Visibility="{Binding NeedsApproval,Converter={StaticResource Visible}}"/>
+         </StackPanel>
+        </Border>
+       </DataTemplate>
+      </ItemsControl.ItemTemplate>
+     </ItemsControl>
+    </ScrollViewer>
+   </Grid>
+   <Grid Name="Prompt" Visibility="Collapsed" Margin="8,3">
+    <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+    <TextBlock Name="PromptTitle" FontSize="16" FontWeight="SemiBold" Margin="0,2,0,10"/>
+    <ScrollViewer Name="QuestionScroll" Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" PanningMode="VerticalOnly">
+     <TextBlock Name="Question" FontSize="13" LineHeight="19" TextWrapping="Wrap" Foreground="{DynamicResource Muted}" Margin="0,0,4,0"/>
+    </ScrollViewer>
+    <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,12,0,1">
+     <Button Name="CancelAction" Click="CancelPrompt" Content="{l:T Cancel}" Style="{StaticResource Tap}" Margin="0,0,6,0" MinWidth="58"/>
+     <Button Name="AcceptAction" Click="AcceptPrompt" Content="{l:T TrayOK}" Style="{StaticResource Batch}" MinWidth="64"/>
+    </StackPanel>
+   </Grid>
+  </Grid>
+ </Border>
+</Window>

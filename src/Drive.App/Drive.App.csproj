@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <ApplicationIcon>Assets/DamgowaDrive.ico</ApplicationIcon>
+    <!-- WPF owns the message loop. Set PerMonitorV2 before creation of any HWND in the manifest. -->
+    <NoWarn>$(NoWarn);WFO0003</NoWarn>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <Product>Damgowa Drive Mount</Product>
+    <AssemblyName>DamgowaDrive</AssemblyName>
+    <RootNamespace>Drive.App</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <RuntimeHostConfigurationOption Include="System.GC.ConserveMemory" Value="5" Condition="'$(RuntimeIdentifier)' == 'win-arm64'" />
+    <RuntimeHostConfigurationOption Include="System.GC.ConserveMemory" Value="3" Condition="'$(RuntimeIdentifier)' != 'win-arm64'" />
+    <Resource Include="Assets/DamgowaDrive.ico" />
+    <Resource Include="Assets/Fonts/*.otf" />
+    <Resource Include="Assets/DamgowaDrive.png" />
+    <None Update="Assets/DamgowaDrive.ico" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <EmbeddedResource Include="Resources/*.json" WithCulture="false" LogicalName="Drive.App.Resources.%(Filename).json" />
+    <ProjectReference Include="../Drive.Core/Drive.Core.csproj" />
+  </ItemGroup>
+</Project>
