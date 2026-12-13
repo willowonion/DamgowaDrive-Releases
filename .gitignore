@@ -1,0 +1,12 @@
+bin/
+obj/
+artifacts/
+.vs/
+*.user
+*_wpftmp.csproj
+*.log
+*.session
+*.bin
+*.exe
+*.msi
+*.zip
