@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <Version>1.0.0-beta.5</Version>
+    <FileVersion>1.0.0.5</FileVersion>
+    <Product>Damgowa Drive Cloud</Product>
+    <AssemblyName>DamgowaDrive.Cloud</AssemblyName>
+    <RootNamespace>Drive.Cloud</RootNamespace>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <EnableDefaultItems>false</EnableDefaultItems>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ApplicationIcon>Drive.App/Assets/DamgowaDrive.ico</ApplicationIcon>
+    <ApplicationManifest>Cloud.manifest</ApplicationManifest>
+    <NoWarn>$(NoWarn);WFO0003</NoWarn>
+    <StartupObject>Drive.Cloud.Program</StartupObject>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="Cloud*.cs;Drive.App/Services/LocalNas.cs"/>
+    <Page Include="Cloud*.xaml"/>
+    <Resource Include="NanumSquareNeo-bRg.ttf;NanumSquareNeo-cBd.ttf;NanumSquareNeo-dEb.ttf" Link="Assets/Fonts/%(Filename)%(Extension)"/>
+    <Resource Include="Drive.App/Assets/DamgowaDrive.png" Link="Assets/DamgowaDrive.png"/>
+    <Resource Include="Drive.App/Assets/DamgowaDrive.ico" Link="Assets/DamgowaDrive.ico"/>
+    <ProjectReference Include="Drive.Core/Drive.Core.csproj" />
+    <RuntimeHostConfigurationOption Include="System.GC.ConserveMemory" Value="5"/>
+  </ItemGroup>
+</Project>
